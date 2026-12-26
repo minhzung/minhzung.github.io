@@ -27,7 +27,7 @@ Mở <http://localhost:8129>. Python chỉ dùng để xem trước; có thể d
 
 ## Thiết kế
 
-Giữ nền giấy ấm, logo, chế độ tối và cách dùng font của blog gốc: sans hệ thống cho tiêu đề, mono cho điều hướng và Literata cho bài viết, trích dẫn và mô tả. Trang chủ dùng khoảng trắng để phân cấp thay cho khung lồng nhau. Điều hướng và phần chú thích trên ảnh bài mới dùng nền kính mờ, không có bóng đổ. Tham khảo tiêu chí nhận diện bố cục/copy rập khuôn từ [21st](https://21st.dev/blog/website-not-look-ai-generated) và [BUREAU](https://acf1210.github.io/bureau/en/antislop.html).
+Giữ nền giấy ấm, logo và chế độ tối của blog gốc. Tiêu đề và điều hướng dùng sans hệ thống. Bài viết, trích dẫn và mô tả dùng Literata. Trang chủ mở bằng bài mới nhất, đặt chữ cạnh ảnh thay vì phủ lên ảnh. Giữ kính mờ ở thanh điều hướng; các phần còn lại dùng khoảng trắng và nhịp chữ thay cho khung và bóng đổ. Tham khảo tiêu chí nhận diện bố cục/copy rập khuôn từ [21st](https://21st.dev/blog/website-not-look-ai-generated) và [BUREAU](https://acf1210.github.io/bureau/en/antislop.html).
 
 ## Dependencies và deploy
 

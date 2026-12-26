@@ -1,8 +1,10 @@
+import { readFile } from 'node:fs/promises';
 import { archiveUrl, categories, categoryUrl, dateLabel, escape as e, postUrl, safeLink } from './content.mjs';
 
 export const origin = 'https://minhzung.github.io';
 const tagline = 'Awaken The Monster Inside';
 const intro = 'Blog cá nhân về những cuốn sách đã đọc và những biểu đồ thử vẽ bằng R.';
+const foxLogo = (await readFile(new URL('../public/fox.svg', import.meta.url), 'utf8')).trim();
 const count = (number) => String(number).padStart(2, '0');
 const date = (post) => `<time datetime="${e(post.date)}">${dateLabel(post.date)}</time>`;
 const categoryLink = (key) => `<a href="${categoryUrl(key)}">${e(categories[key].short)}</a>`;
@@ -42,13 +44,13 @@ export function layout({ path, title, description = intro, image = '/favicon.png
   <a class="skip-link" href="#main">Đến nội dung</a>
   <header class="site-header">
     <div class="shell topbar">
-      <a class="brand" href="/"${path === '/' ? ' aria-current="page"' : ''}><img src="/favicon.png" width="27" height="27" alt="">mindjour</a>
+      <a class="brand" href="/"${path === '/' ? ' aria-current="page"' : ''}>${foxLogo}mindjour</a>
       <nav class="main-nav" aria-label="Điều hướng chính">${nav.map(([href, name, id]) => `<a href="${href}"${section === id ? ` aria-current="${path === href ? 'page' : 'location'}"` : ''}>${name}</a>`).join('')}</nav>
-      <button type="button" id="theme" class="theme" aria-label="Giao diện tối" aria-pressed="false" hidden><span aria-hidden="true">◐</span></button>
+      <button type="button" id="theme" class="theme" aria-label="Giao diện tối" aria-pressed="false" hidden><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
     </div>
   </header>
   <main class="shell" id="main" tabindex="-1">${main}</main>
-  <footer class="shell footer"><span class="footer-brand">mindjour</span><span lang="en">${tagline}</span><a href="https://github.com/minhzung/minhzung.github.io">Mã nguồn <span aria-hidden="true">↗</span></a></footer>
+  <footer class="shell footer"><span class="footer-brand">mindjour</span><span lang="en">${tagline}</span><a href="https://github.com/minhzung/minhzung.github.io">Mã nguồn <span aria-hidden="true">↗︎</span></a></footer>
 </body>
 </html>\n`;
 }
@@ -56,32 +58,38 @@ export function layout({ path, title, description = intro, image = '/favicon.png
 function rows(posts, thumbnails = false) {
   return `<ul class="post-list${thumbnails ? ' has-thumbs' : ''}">${posts.map((post) => `<li class="post-row">
     ${thumbnails ? `<img class="row-thumb" src="${e(imageSource(post.image))}" width="112" height="80" alt="" loading="lazy" decoding="async">` : ''}
-    <div><div class="meta row-meta">${categoryLink(post.category)}</div><h3><a href="${postUrl(post)}">${e(post.title)}</a></h3>${thumbnails ? `<p>${e(post.description)}</p>` : ''}</div>
-    <div class="meta row-date">${date(post)}</div>
+    <div><div class="meta row-meta">${categoryLink(post.category)}${date(post)}</div>
+      <h3><a href="${postUrl(post)}">${e(post.title)}</a></h3>
+      ${thumbnails ? `<p>${e(post.description)}</p>` : ''}
+    </div>
   </li>`).join('')}</ul>`;
 }
 
 export function home(posts, counts) {
   const [lead, ...rest] = posts;
-  const [firstYear, lastYear] = [posts.at(-1).date.slice(0, 4), lead.date.slice(0, 4)];
+  const quote = posts.find(post => post.slug === 'b001-tro-dua-cua-su-ngau-nhien-taleb');
   return layout({ path: '/' }, `
-  <header class="masthead"><h1>mindjour<span aria-hidden="true">.</span></h1><div class="masthead-notes"><p lang="en">${tagline}</p><p>${intro}</p></div></header>
-  <div class="edition-line meta"><span>Sách &amp; trực quan hóa dữ liệu</span><span>${firstYear === lastYear ? firstYear : `${firstYear}–${lastYear}`} <span aria-hidden="true">/</span> ${count(posts.length)} bài viết</span></div>
+  <article class="feature" aria-label="Bài mới nhất">
+    <img class="feature-art${lead.category === 'ggplot' ? ' is-chart' : ''}" src="${e(imageSource(lead.image))}" alt="${lead.category === 'ggplot' ? artAlt(lead) : ''}" fetchpriority="high">
+    <div class="feature-copy">
+      <div class="meta row-meta">${categoryLink(lead.category)}${date(lead)}</div>
+      <h1><a href="${postUrl(lead)}">${e(lead.headline ?? lead.title)}</a></h1>
+      <p>${e(lead.description)}</p>
+      <a class="read-link" href="${postUrl(lead)}">Đọc tiếp <span aria-hidden="true">→</span></a>
+    </div>
+  </article>
   <div class="front-grid">
-    <section class="feature" aria-labelledby="featured">
-      <div class="section-label meta"><h2 id="featured">Bài mới nhất</h2>${date(lead)}</div>
-      <div class="feature-body">
-        <img class="feature-art" src="${e(imageSource(lead.image))}" alt="" fetchpriority="high">
-        <div class="feature-copy"><p class="meta">${categoryLink(lead.category)}</p><h3><a href="${postUrl(lead)}">${e(lead.headline ?? lead.title)}</a></h3><p>${e(lead.description)}</p></div>
-      </div>
+    <section class="home-archive" aria-labelledby="recent">
+      <header class="section-heading"><h2 id="recent">Bài viết trước</h2><a class="meta" href="/posts/">Xem tất cả <span aria-hidden="true">→</span></a></header>
+      ${rows(rest.slice(0, 4))}
     </section>
     <aside class="front-side">
-      <section aria-labelledby="topics"><div class="section-label meta"><h2 id="topics">Chuyên mục</h2></div>
-      <ul class="topic-list">${Object.keys(counts).map((key) => `<li><a href="${categoryUrl(key)}"><span>${e(categories[key].name)}</span><small class="meta">${count(counts[key])}<span class="visually-hidden"> bài viết</span> <span aria-hidden="true">↗</span></small></a></li>`).join('')}</ul></section>
-      <figure class="pull-quote"><figcaption class="meta">Trích ghi chú đọc sách</figcaption><blockquote>“99,9% thành tích đạt được là nhờ vào tình cờ, và chỉ tình cờ mà thôi.”</blockquote><a href="/posts/b001-tro-dua-cua-su-ngau-nhien-taleb/">Trò đùa của sự ngẫu nhiên <span aria-hidden="true">↗</span></a></figure>
+      <section aria-labelledby="topics"><h2 id="topics">Chuyên mục</h2>
+        <ul class="topic-list">${Object.keys(counts).map((key) => `<li><a href="${categoryUrl(key)}"><span>${e(categories[key].name)}</span><small class="meta">${counts[key]} bài</small></a></li>`).join('')}</ul>
+      </section>
+      ${quote ? `<figure class="pull-quote"><blockquote>“${e(quote.description)}.”</blockquote><figcaption><a href="${postUrl(quote)}">Trò đùa của sự ngẫu nhiên</a></figcaption></figure>` : ''}
     </aside>
-  </div>
-  <section class="home-archive" aria-labelledby="recent"><header class="section-heading"><h2 id="recent">Gần đây</h2><a class="meta" href="/posts/">Tất cả bài viết <span aria-hidden="true">↗</span></a></header>${rows(rest.slice(0, 4))}</section>`);
+  </div>`);
 }
 
 export function archive({ posts, counts, page, totalPages, category }) {
@@ -108,7 +116,7 @@ export function article(post, related) {
       <div class="prose">
         <img class="article-art${category === 'ggplot' ? ' is-chart' : ''}" src="${e(imageSource(image))}" alt="${artAlt(post)}" decoding="async">
         ${html}
-        <section class="article-end"><h2>Cùng chuyên mục</h2><ul>${related.filter((item) => item.slug !== slug).slice(0, 3).map((item) => `<li><a href="${postUrl(item)}">${e(item.title)}</a></li>`).join('')}</ul><a class="read-link" href="${categoryUrl(category)}">Xem cả chuyên mục <span aria-hidden="true">↗</span></a></section>
+        <section class="article-end"><h2>Cùng chuyên mục</h2><ul>${related.filter((item) => item.slug !== slug).slice(0, 3).map((item) => `<li><a href="${postUrl(item)}">${e(item.title)}</a></li>`).join('')}</ul><a class="read-link" href="${categoryUrl(category)}">Xem cả chuyên mục <span aria-hidden="true">↗︎</span></a></section>
       </div>
     </div>
   </article>`);
@@ -139,5 +147,5 @@ export function about() {
 export function missing() {
   return layout({ path: '/404.html', title: 'Không tìm thấy trang', notFound: true }, `
     ${pageIntro('Không tìm thấy trang', 'Địa chỉ này không có trong mục lục của mindjour.')}
-    <p><a class="read-link" href="/posts/">Đến kho bài viết <span aria-hidden="true">↗</span></a></p>`);
+    <p><a class="read-link" href="/posts/">Đến kho bài viết <span aria-hidden="true">↗︎</span></a></p>`);
 }
