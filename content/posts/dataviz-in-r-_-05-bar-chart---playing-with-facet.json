@@ -1,0 +1,12 @@
+{
+  "title": "DataViz in R | 05. Bar Chart - Playing with Facet",
+  "description": "Let's play with facet and theming",
+  "date": "2023-06-01T01:00:00+07:00",
+  "author": "Mindx",
+  "category": "ggplot",
+  "image": "/assets/05-Bar-char-facet/6.1.7_Bar_char_Facet.svg",
+  "tags": [
+    "dataviz",
+    "learning"
+  ]
+}

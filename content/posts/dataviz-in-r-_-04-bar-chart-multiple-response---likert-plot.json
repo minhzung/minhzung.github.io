@@ -1,0 +1,12 @@
+{
+  "title": "DataViz in R | 04. Bar Chart Multiple Responses - Likert Plot",
+  "description": "More advance bar chart, or diverging stacked bar chart, or some kind of likert plot.",
+  "date": "2023-05-01T19:30:00+07:00",
+  "author": "Mindx",
+  "category": "ggplot",
+  "image": "/assets/04-Bar-chart-multi-likert/6.1.4_Bar_Chart_for_mulres_-_Likert.svg",
+  "tags": [
+    "dataviz",
+    "learning"
+  ]
+}
