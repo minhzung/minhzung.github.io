@@ -40,10 +40,12 @@ export function layout({ path, title, description = intro, image = '/favicon.png
 </head>
 <body>
   <a class="skip-link" href="#main">Đến nội dung</a>
-  <header class="shell topbar">
-    <a class="brand" href="/"${path === '/' ? ' aria-current="page"' : ''}><img src="/favicon.png" width="27" height="27" alt="">mindjour</a>
-    <nav class="main-nav" aria-label="Điều hướng chính">${nav.map(([href, name, id]) => `<a href="${href}"${section === id ? ` aria-current="${path === href ? 'page' : 'location'}"` : ''}>${name}</a>`).join('')}</nav>
-    <button type="button" id="theme" class="theme" aria-label="Giao diện tối" aria-pressed="false" hidden><span aria-hidden="true">◐</span></button>
+  <header class="site-header">
+    <div class="shell topbar">
+      <a class="brand" href="/"${path === '/' ? ' aria-current="page"' : ''}><img src="/favicon.png" width="27" height="27" alt="">mindjour</a>
+      <nav class="main-nav" aria-label="Điều hướng chính">${nav.map(([href, name, id]) => `<a href="${href}"${section === id ? ` aria-current="${path === href ? 'page' : 'location'}"` : ''}>${name}</a>`).join('')}</nav>
+      <button type="button" id="theme" class="theme" aria-label="Giao diện tối" aria-pressed="false" hidden><span aria-hidden="true">◐</span></button>
+    </div>
   </header>
   <main class="shell" id="main" tabindex="-1">${main}</main>
   <footer class="shell footer"><span class="footer-brand">mindjour</span><span lang="en">${tagline}</span><a href="https://github.com/minhzung/minhzung.github.io">Mã nguồn <span aria-hidden="true">↗</span></a></footer>
@@ -69,8 +71,8 @@ export function home(posts, counts) {
     <section class="feature" aria-labelledby="featured">
       <div class="section-label meta"><h2 id="featured">Bài mới nhất</h2>${date(lead)}</div>
       <div class="feature-body">
-        <div class="feature-copy"><p class="meta">${categoryLink(lead.category)}</p><h3><a href="${postUrl(lead)}">${e(lead.headline ?? lead.title)}</a></h3><p>${e(lead.description)}</p><a class="read-link" href="${postUrl(lead)}">Đọc bài <span aria-hidden="true">↗</span></a></div>
-        <figure class="feature-art"><img src="${e(imageSource(lead.image))}" alt="${artAlt(lead)}" width="1024" height="1024" fetchpriority="high"><figcaption class="meta">Ảnh từ bài viết</figcaption></figure>
+        <img class="feature-art" src="${e(imageSource(lead.image))}" alt="" fetchpriority="high">
+        <div class="feature-copy"><p class="meta">${categoryLink(lead.category)}</p><h3><a href="${postUrl(lead)}">${e(lead.headline ?? lead.title)}</a></h3><p>${e(lead.description)}</p></div>
       </div>
     </section>
     <aside class="front-side">
@@ -97,7 +99,7 @@ export function archive({ posts, counts, page, totalPages, category }) {
 
 export function article(post, related) {
   const { title, slug, description, category, author, image, html, headings } = post;
-  const toc = headings.length > 1 ? `<aside class="toc"><details open><summary>Mục lục</summary><ol>${headings.map(({ title, id, depth }) => `<li${depth === 3 ? ' class="toc-sub"' : ''}><a href="#${e(id)}">${e(title)}</a></li>`).join('')}</ol></details></aside>` : '';
+  const toc = headings.length > 1 ? `<aside class="toc"><details open><summary>Mục lục</summary><ol tabindex="0" aria-label="Các đề mục">${headings.map(({ title, id, depth }) => `<li${depth === 3 ? ' class="toc-sub"' : ''}><a href="#${e(id)}">${e(title)}</a></li>`).join('')}</ol></details></aside>` : '';
   return layout({ path: postUrl(post), title, description, image, section: 'posts', kind: 'article' }, `
   <article class="article">
     <header class="article-head"><div class="meta article-meta">${categoryLink(category)}${date(post)}<span>${e(author)}</span></div><h1>${e(title)}</h1><p>${e(description)}</p></header>

@@ -27,7 +27,7 @@ Mở <http://localhost:8129>. Python chỉ dùng để xem trước; có thể d
 
 ## Thiết kế
 
-Giữ nền giấy ấm, Literata, logo, chế độ tối và hai chuyên mục gốc. Trang đầu dùng bố cục của một tờ báo: masthead, một bài chính, mục lục chuyên mục và một đoạn trích từ chính blog. Đường kẻ, khổ chữ và khoảng trắng phân cấp nội dung thay cho gradient, card đồng dạng, ảnh stock và bóng đổ. Tham khảo tiêu chí nhận diện bố cục/copy rập khuôn từ [21st](https://21st.dev/blog/website-not-look-ai-generated) và [BUREAU](https://acf1210.github.io/bureau/en/antislop.html).
+Giữ nền giấy ấm, logo, chế độ tối và cách dùng font của blog gốc: sans hệ thống cho tiêu đề, mono cho điều hướng và Literata cho bài viết, trích dẫn và mô tả. Trang chủ dùng khoảng trắng để phân cấp thay cho khung lồng nhau. Điều hướng và phần chú thích trên ảnh bài mới dùng nền kính mờ, không có bóng đổ. Tham khảo tiêu chí nhận diện bố cục/copy rập khuôn từ [21st](https://21st.dev/blog/website-not-look-ai-generated) và [BUREAU](https://acf1210.github.io/bureau/en/antislop.html).
 
 ## Dependencies và deploy
 
