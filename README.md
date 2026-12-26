@@ -2,49 +2,36 @@
 
 > Awaken The Monster Inside
 
-A personal blog built with [Astro](https://astro.build/), featuring data visualization tutorials and book reviews.
+Blog cá nhân về ghi chú đọc sách và trực quan hóa dữ liệu bằng R, xuất bản trên GitHub Pages.
 
-## 📝 Content
+## Build và xem trước
 
-- **Data Visualization in R** - Tutorials on creating charts and visualizations using R
-- **Book Reviews** - Summaries and insights from books I've read
-
-## 🚀 Tech Stack
-
-- [Astro](https://astro.build/) - Static site generator
-- [Tailwind CSS](https://tailwindcss.com/) - Utility-first CSS framework
-- [MDX](https://mdxjs.com/) - Markdown with JSX support
-
-## 🛠️ Development
+Cần Node.js 24 và npm. Không cần Astro, bundler, CSS framework hay dịch vụ bên ngoài khi build.
 
 ```sh
-# Install dependencies
-npm install
-
-# Start development server
-npm run dev
-
-# Build for production
+npm ci --ignore-scripts
+npm test
 npm run build
-
-# Preview production build
-npm run preview
+python3 -m http.server 8129 --bind 127.0.0.1 --directory dist
 ```
 
-## 📁 Project Structure
+Mở <http://localhost:8129>. Python chỉ dùng để xem trước; có thể dùng bất kỳ static file server nào có phục vụ `index.html` trong thư mục. Sau khi sửa nội dung, chạy lại `npm run build`.
 
-```
-├── src/
-│   ├── components/    # Reusable Astro components
-│   ├── content/       # Blog posts (Markdown/MDX)
-│   ├── layouts/       # Page layouts
-│   ├── pages/         # Route pages
-│   ├── styles/        # Global styles
-│   └── utils/         # Utility functions
-├── public/            # Static assets
-└── site-config.json   # Site configuration
-```
+## Viết bài
 
-## 📄 License
+- Tạo `content/posts/<slug>.md` cho nội dung và `content/posts/<slug>.json` cho metadata. Tên file quyết định URL `/posts/<slug>/`; khi sửa bài đã đăng, giữ nguyên tên file để không đổi URL.
+- Metadata gồm `title`, `description`, `date` (ISO 8601), `author`, `category` (`books`, `ggplot` hoặc `records`) và `image`. Có thể đặt `headline` để dùng tiêu đề ngắn hơn khi bài nằm ở đầu trang chủ. Đặt `"draft": true` để build bỏ qua bài.
+- Đặt ảnh trong `public/assets/` và dùng đường dẫn `/assets/...` trong Markdown/JSON. Dùng liên kết `/posts/<slug>/` giữa các bài. Code block và bảng GFM được hỗ trợ; các bảng notebook HTML cũ được giữ lại. Không cần JSX/MDX.
+- Danh sách sách nằm trong `content/books.json`. Có thể đặt `Link` đến bài đã xuất bản tương ứng.
+- Chỉ build nội dung tin cậy từ repo: Marked giữ raw HTML để tương thích bảng notebook, **không sanitize HTML do người lạ gửi**. Không thêm script vào bài viết.
 
-MIT
+## Thiết kế
+
+Giữ nền giấy ấm, Literata, logo, chế độ tối và hai chuyên mục gốc. Trang đầu dùng bố cục của một tờ báo: masthead, một bài chính, mục lục chuyên mục và một đoạn trích từ chính blog. Đường kẻ, khổ chữ và khoảng trắng phân cấp nội dung thay cho gradient, card đồng dạng, ảnh stock và bóng đổ. Tham khảo tiêu chí nhận diện bố cục/copy rập khuôn từ [21st](https://21st.dev/blog/website-not-look-ai-generated) và [BUREAU](https://acf1210.github.io/bureau/en/antislop.html).
+
+## Dependencies và deploy
+
+- `marked` là dependency npm duy nhất, chỉ dùng khi build, pin phiên bản trong `package.json` và khóa integrity trong `package-lock.json`. Bài code R vẫn hiển thị trong khung code, không dùng thư viện tô cú pháp.
+- Font Literata lấy từ `@fontsource-variable/literata@5.2.5`, chỉ giữ ba subset normal cần cho tiếng Việt và Latin. Font được phục vụ trực tiếp từ `public/fonts/` theo [SIL Open Font License](public/fonts/OFL-Literata.txt), không tải từ CDN. Không còn dịch vụ quote bên ngoài.
+- `npm ci` không chạy lifecycle scripts (`.npmrc`); CI audit, test và build trên PR. Các GitHub Actions được pin theo commit SHA. Jobs build không có quyền Pages; job deploy chỉ chạy từ `main` và chỉ upload bản tĩnh trong `dist/`.
+- Trong **Settings → Pages**, nguồn deploy cần là **GitHub Actions**. `npm audit` phản ánh advisory đã biết ở thời điểm chạy, không phải bảo đảm tuyệt đối. Khi cập nhật Marked, kiểm tra diff lockfile, chạy audit/test và review đầu ra.
